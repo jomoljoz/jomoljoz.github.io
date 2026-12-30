@@ -6,9 +6,20 @@ import FocusAreas from '../components/FocusAreas.astro';
 import Certificates from '../components/Certificates.astro';
 import Education from '../components/Education.astro';
 import Contact from '../components/Contact.astro';
-import { profile } from '../data/profile';
+import { profile, experience } from '../data/profile';
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: experience[0].title,
+  worksFor: { '@type': 'Organization', name: experience[0].company },
+  url: 'https://jomoljoz.github.io/',
+  sameAs: [profile.linkedin],
+};
 ---
 <Base title={`${profile.name} | ${profile.headline}`} description={`${profile.name}: ${profile.headline}. ${profile.toolsLine}.`}>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
   <Hero />
   <main>
     <Experience />

@@ -43,3 +43,25 @@ test('without a GTM ID there is no banner and no Google request', async ({ page 
   await expect(page.locator('#consent')).toHaveCount(0);
   expect(google).toEqual([]);
 });
+
+test('has search and share data', async ({ page, request }) => {
+  await page.goto('/');
+  await expect(page).toHaveTitle('Jomol Jose | Web analytics & tag implementation');
+  const description = await page.locator('meta[name="description"]').getAttribute('content');
+  expect(description!.length).toBeGreaterThanOrEqual(70);
+  expect(description!.length).toBeLessThanOrEqual(160);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://jomoljoz.github.io/');
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://jomoljoz.github.io/og.png');
+  const person = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
+  expect(person['@type']).toBe('Person');
+  expect(person.sameAs).toContain('https://www.linkedin.com/in/jomol-jose/');
+  for (const path of ['/sitemap-index.xml', '/robots.txt', '/og.png', '/favicon.svg']) {
+    expect((await request.get(path)).status(), path).toBe(200);
+  }
+});
+
+test('404 page links home', async ({ page }) => {
+  await page.goto('/404');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page not found');
+  await expect(page.getByRole('link', { name: 'Go to the home page' })).toHaveAttribute('href', '/');
+});

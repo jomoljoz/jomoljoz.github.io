@@ -57,3 +57,5 @@ footer { background: var(--ink); color: var(--paper); padding-block: clamp(3.5re
 #consent button { flex: 1; padding: 0.6rem; font: inherit; font-weight: 700; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); border-radius: 999px; cursor: pointer; }
 #consent button:hover { background: var(--mist); }
 body:has(#consent:not([hidden])) footer { padding-bottom: 12rem; }
+.missing { min-height: 100vh; }
+.hero.missing h1 { font-size: clamp(2.5rem, 9vw, 6rem); }
