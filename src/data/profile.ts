@@ -4,7 +4,7 @@ export const profile = {
   name: 'Jomol Jose',
   headline: 'Web analytics & tag implementation',
   toolsLine: 'GA4 · GTM · Adobe Analytics · Tealium · Python',
-  intro: 'I set up tags and tracking so that website data is correct. I have worked in web analytics since 2021, and I started in SEO and web development.',
+  intro: 'I am a Senior Software Engineer at Indegene. I implement tags and analytics with GA4, GTM, Adobe Analytics and Tealium, and I automate checks with Python. I started in SEO in 2019.',
   location: 'India',
   linkedin: 'https://www.linkedin.com/in/jomol-jose/',
   email: 'jomoljose1997@gmail.com',
