@@ -65,3 +65,12 @@ test('404 page links home', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page not found');
   await expect(page.getByRole('link', { name: 'Go to the home page' })).toHaveAttribute('href', '/');
 });
+
+test('uses JetBrains Mono for headings and text', async ({ page }) => {
+  await page.goto('/');
+  for (const selector of ['body', 'h1', 'h2']) {
+    await expect(page.locator(selector).first()).toHaveCSS('font-family', /JetBrains Mono/);
+  }
+  await page.evaluate(() => document.fonts.ready);
+  expect(await page.evaluate(() => [...document.fonts].some((f) => f.family.includes('JetBrains') && f.status === 'loaded'))).toBe(true);
+});
