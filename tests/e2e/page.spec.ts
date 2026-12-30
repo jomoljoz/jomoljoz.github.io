@@ -35,3 +35,11 @@ test.describe('without JavaScript', () => {
     await expect(page.locator(linkedin)).toBeVisible();
   });
 });
+
+test('without a GTM ID there is no banner and no Google request', async ({ page }) => {
+  const google: string[] = [];
+  page.on('request', (r) => /google/.test(new URL(r.url()).hostname) && google.push(r.url()));
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await expect(page.locator('#consent')).toHaveCount(0);
+  expect(google).toEqual([]);
+});

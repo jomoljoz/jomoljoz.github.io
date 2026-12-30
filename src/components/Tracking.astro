@@ -1,0 +1,46 @@
+---
+import { GTM_ID } from '../config';
+---
+{GTM_ID && (
+  <Fragment>
+    <script is:inline define:vars={{ id: GTM_ID }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('consent', 'default', { ad_storage: 'denied', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      try {
+        if (localStorage.getItem('consent') === 'granted') gtag('consent', 'update', { analytics_storage: 'granted' });
+      } catch (e) {}
+      window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(id);
+      document.head.appendChild(s);
+    </script>
+    <aside id="consent" aria-label="Cookie choice" hidden>
+      <p>May I use analytics cookies to count visits?</p>
+      <button type="button" data-choice="granted">Accept</button>
+      <button type="button" data-choice="denied">Decline</button>
+    </aside>
+    <script>
+      import { readChoice, saveChoice, type Choice } from '../scripts/consent';
+
+      const w = window as unknown as { dataLayer: unknown[] };
+      // gtag commands must be the `arguments` object, not an array.
+      function gtag(..._args: unknown[]) { w.dataLayer.push(arguments); }
+
+      const banner = document.getElementById('consent')!;
+      banner.hidden = readChoice() !== null;
+      banner.addEventListener('click', (event) => {
+        const choice = (event.target as HTMLElement).dataset.choice as Choice | undefined;
+        if (!choice) return;
+        saveChoice(choice);
+        if (choice === 'granted') gtag('consent', 'update', { analytics_storage: 'granted' });
+        banner.hidden = true;
+      });
+      document.addEventListener('click', (event) => {
+        const link = (event.target as Element).closest<HTMLElement>('[data-event]');
+        if (link) w.dataLayer.push({ event: link.dataset.event });
+      });
+    </script>
+  </Fragment>
+)}

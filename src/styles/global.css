@@ -50,3 +50,10 @@ footer { background: var(--ink); color: var(--paper); padding-block: clamp(3.5re
 .big { font-size: clamp(1.25rem, 4.5vw, 2.5rem); font-weight: 700; line-height: 1.8; }
 .big:hover { color: var(--signal); }
 .place { margin-top: 3rem; }
+
+#consent { position: fixed; inset: auto 1rem 1rem; max-width: 26rem; margin-inline: auto; padding: 1rem 1.25rem; background: var(--paper); color: var(--ink); border: 3px solid var(--ink); border-radius: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+#consent[hidden] { display: none; }
+#consent p { flex-basis: 100%; }
+#consent button { flex: 1; padding: 0.6rem; font: inherit; font-weight: 700; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); border-radius: 999px; cursor: pointer; }
+#consent button:hover { background: var(--mist); }
+body:has(#consent:not([hidden])) footer { padding-bottom: 12rem; }
