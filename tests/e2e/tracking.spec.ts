@@ -55,3 +55,13 @@ test('contact clicks push events', async ({ page }) => {
   expect(events).toContain('contact_email_click');
   expect(events).toContain('contact_linkedin_click');
 });
+
+test('a reader can withdraw consent later', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Accept' }).click();
+  await page.getByRole('button', { name: 'Cookie choices' }).click();
+  await page.getByRole('button', { name: 'Decline' }).click();
+  const updates = (await layer(page)).filter((e: any) => e[0] === 'consent' && e[1] === 'update');
+  expect(updates.at(-1)![2]).toEqual({ analytics_storage: 'denied' });
+  expect(await page.evaluate(() => localStorage.getItem('consent'))).toBe('denied');
+});

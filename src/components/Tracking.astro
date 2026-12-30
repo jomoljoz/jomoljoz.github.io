@@ -34,9 +34,10 @@ import { GTM_ID } from '../config';
         const choice = (event.target as HTMLElement).dataset.choice as Choice | undefined;
         if (!choice) return;
         saveChoice(choice);
-        if (choice === 'granted') gtag('consent', 'update', { analytics_storage: 'granted' });
+        gtag('consent', 'update', { analytics_storage: choice });
         banner.hidden = true;
       });
+      document.getElementById('cookie-choices')?.addEventListener('click', () => { banner.hidden = false; });
       document.addEventListener('click', (event) => {
         const link = (event.target as Element).closest<HTMLElement>('[data-event]');
         if (link) w.dataLayer.push({ event: link.dataset.event });
