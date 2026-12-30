@@ -1,0 +1,13 @@
+---
+import { profile } from '../data/profile';
+const [first, ...rest] = profile.name.split(' ');
+---
+<header class="hero">
+  <div class="wrap">
+    <h1><span>{first}</span> <span>{rest.join(' ')}</span></h1>
+    <p class="headline">{profile.headline}</p>
+    <p class="intro">{profile.intro}</p>
+    <p class="tools">{profile.toolsLine}</p>
+    <a class="button" href="#contact">Contact me</a>
+  </div>
+</header>

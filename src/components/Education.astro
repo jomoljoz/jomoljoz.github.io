@@ -1,0 +1,11 @@
+---
+import { education } from '../data/profile';
+---
+<section id="education" class="wrap">
+  <h2>Education</h2>
+  <ul class="plain">
+    {education.map((item) => (
+      <li><h3>{item.degree}</h3><p>{item.college}, {item.years}</p></li>
+    ))}
+  </ul>
+</section>

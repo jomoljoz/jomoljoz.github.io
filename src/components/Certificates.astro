@@ -1,0 +1,15 @@
+---
+import { certificates } from '../data/profile';
+import { formatMonth } from '../lib/date';
+---
+<section id="certificates" class="wrap">
+  <h2>Certificates</h2>
+  <ul class="plain">
+    {certificates.map((cert) => (
+      <li>
+        <h3>{cert.name}</h3>
+        <p>{cert.issuer}, {formatMonth(cert.issued)}{cert.expires && `, valid to ${formatMonth(cert.expires)}`}</p>
+      </li>
+    ))}
+  </ul>
+</section>

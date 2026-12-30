@@ -1,0 +1,13 @@
+---
+import { focusAreas } from '../data/profile';
+---
+<section id="focus" class="band">
+  <div class="wrap">
+    <h2>What I do</h2>
+    <dl class="focus">
+      {focusAreas.map((area) => (
+        <div><dt>{area.title}</dt><dd>{area.items}</dd></div>
+      ))}
+    </dl>
+  </div>
+</section>

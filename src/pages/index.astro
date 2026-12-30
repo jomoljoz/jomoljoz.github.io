@@ -1,3 +1,20 @@
 ---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Experience from '../components/Experience.astro';
+import FocusAreas from '../components/FocusAreas.astro';
+import Certificates from '../components/Certificates.astro';
+import Education from '../components/Education.astro';
+import Contact from '../components/Contact.astro';
+import { profile } from '../data/profile';
 ---
-<h1>Jomol Jose</h1>
+<Base title={`${profile.name} | ${profile.headline}`} description={`${profile.name}: ${profile.headline}. ${profile.toolsLine}.`}>
+  <Hero />
+  <main>
+    <Experience />
+    <FocusAreas />
+    <Certificates />
+    <Education />
+  </main>
+  <Contact />
+</Base>

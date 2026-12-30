@@ -1,0 +1,11 @@
+---
+import { profile } from '../data/profile';
+---
+<footer id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p><a class="big" href={`mailto:${profile.email}`} data-event="contact_email_click">{profile.email}</a></p>
+    <p><a class="big" href={profile.linkedin} data-event="contact_linkedin_click">LinkedIn profile</a></p>
+    <p class="place">{profile.name}, {profile.location}</p>
+  </div>
+</footer>
